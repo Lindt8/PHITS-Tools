@@ -3744,7 +3744,7 @@ def fetch_MC_material(matid=None,matname=None,matsource=None,concentration_type=
     '''
     import os
     import json
-    import pkgutil
+    import importlib.util
     import pickle
     if not matid and not matname:
         print('Either "matid" or "matname" MUST be defined')
@@ -3763,7 +3763,7 @@ def fetch_MC_material(matid=None,matname=None,matsource=None,concentration_type=
             try:
                 lib_file = None
                 try: # First, check MC_materials folder distributed with PHITS Tools
-                    phits_tools_module_path = pkgutil.get_loader("PHITS_tools").get_filename()
+                    phits_tools_module_path = importlib.util.find_spec("PHITS_tools").origin
                     mc_materials_dir_path = Path(Path(phits_tools_module_path).parent, 'MC_materials/')
                     if not mc_materials_dir_path.exists():
                         mc_materials_dir_path = Path(Path(phits_tools_module_path).parent, '..', 'MC_materials/')
