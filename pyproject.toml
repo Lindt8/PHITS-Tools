@@ -65,6 +65,12 @@ path = "PHITS_tools/PHITS_tools.py"
 
 [tool.hatch.build]
 packages = ["PHITS_tools"]
+# Keep PyPI distributions small even when building from the full repository.
+only-include = [
+  "PHITS_tools/__init__.py",
+  "PHITS_tools/__main__.py",
+  "PHITS_tools/PHITS_tools.py"
+]
 exclude = [
   "/.github",
   "/.idea",
@@ -94,7 +100,7 @@ exclude = [
   "MC_materials/README.md" = "MC_materials/README.md"
   "MC_materials/PNNL_materials_compendium.json" = "MC_materials/PNNL_materials_compendium.json"
   "MC_materials/Compiled_MC_materials.json" = "MC_materials/Compiled_MC_materials.json" 
-  "MC_materials/materials_compendium.csv" = "MC_materials/materials_compendium"
+  "MC_materials/materials_compendium.csv" = "MC_materials/materials_compendium.csv"
 
 
 
